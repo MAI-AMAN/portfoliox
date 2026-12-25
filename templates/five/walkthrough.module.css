@@ -1,0 +1,375 @@
+.stage {
+  --ink: #17161c;
+  --pad: clamp(1.25rem, 4.5vw, 5rem);
+  --screen: calc(100svh - var(--bar, 0px));
+
+  background: var(--ink);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--walk-type), serif;
+  overflow-wrap: break-word;
+}
+
+.stage :is(h1, h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 400;
+  list-style: none;
+}
+
+.stage :is(h1, h2):focus {
+  outline: none;
+}
+
+.stage a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
+.stage :is(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* One undivided sheet for each slide. Every size inside follows --unit, which grows or shrinks (--fit) until the words fill the slide. */
+.slide {
+  --unit: max(1rem, calc(clamp(1.0625rem, 0.6rem + 0.95vw, 1.875rem) * var(--fit, 1)));
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--unit) * 2);
+  min-height: 70svh;
+  padding: var(--pad);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--unit);
+}
+
+.slide[data-paper="red"] { --paper: #ff5a3c; }
+.slide[data-paper="sky"] { --paper: #b9dcff; }
+.slide[data-paper="white"] { --paper: #fff; }
+.slide[data-paper="navy"] { --paper: #232c66; color: #fff; }
+
+/* --widest is the longest word, so the size always leaves room for it in one piece. */
+.slide h1,
+.slide h2 {
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.slide h2 {
+  font-size: min(calc(100cqi / var(--widest)), calc(var(--unit) * 4.2));
+}
+
+.slide .part {
+  font-size: calc(var(--unit) * 2);
+}
+
+.lead {
+  max-width: 38em;
+  font-size: 1.3em;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.lead p + p {
+  margin-top: 0.7em;
+}
+
+.facts {
+  display: grid;
+  gap: 0.25em;
+  align-content: start;
+}
+
+.links {
+  display: flex;
+  gap: 1.5em;
+}
+
+.links a {
+  padding-block: 0.25em;
+  font-weight: 700;
+}
+
+.one {
+  display: grid;
+  gap: 1.5em;
+  margin-top: auto;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 0.9em;
+  margin-top: auto !important;
+  font-size: 1.6em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.rows {
+  display: grid;
+  flex: 1;
+  align-content: start;
+}
+
+.rows li {
+  display: grid;
+  gap: 0.5em;
+  padding-block: 1.1em 1.4em;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.slide h3 {
+  font-size: min(calc(100cqi / var(--widest)), 1.7em);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.rows li > div {
+  display: grid;
+  gap: 0.35em;
+  align-content: start;
+}
+
+.contact {
+  display: grid;
+  gap: 1.4em;
+  margin-top: auto !important;
+}
+
+.contact span {
+  display: block;
+}
+
+.contact :is(a, p) {
+  display: inline-block;
+  font-size: min(calc(100cqi / var(--widest)), 2.5em);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+/* Cover: the whole name on one sheet, with the photo beside it. */
+.slide:has(> .cover) {
+  padding: 0;
+}
+
+.cover {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.photo {
+  position: relative;
+  flex: none;
+  height: 34svh;
+  overflow: hidden;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.front {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--unit) * 2);
+  min-width: 0;
+  padding: var(--pad);
+}
+
+.front h1 {
+  font-size: min(calc(100cqi / var(--widest)), 26svh, 13rem);
+  line-height: 0.95;
+}
+
+.foot {
+  display: grid;
+  gap: 1.5em;
+}
+
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4em;
+}
+
+.foot nav a {
+  display: block;
+  padding-block: 0.45em;
+}
+
+/* Where you are in the story, and the way on */
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  padding: 0 var(--pad) env(safe-area-inset-bottom);
+  background: var(--ink);
+  color: #fff;
+}
+
+.bar[hidden] {
+  display: none;
+}
+
+.bar ul {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1.5rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bar button {
+  min-height: 2.75rem;
+  color: #b9b8c0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bar button:hover,
+.bar [aria-current] {
+  color: #fff;
+}
+
+.bar [aria-current] {
+  box-shadow: inset 0 3px #fff;
+}
+
+.bar ul button:focus-visible {
+  outline-offset: -3px;
+}
+
+.bar > button {
+  padding-left: 1.5rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.bar > button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.bar > button:disabled {
+  color: #85848c;
+  text-decoration: none;
+  cursor: default;
+}
+
+.bar > span {
+  color: #b9b8c0;
+  font-variant-numeric: tabular-nums;
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* With scripts on: one slide at a time, exactly one screen tall. */
+.stage[data-ready] {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  height: var(--screen);
+  overflow: hidden;
+}
+
+.stage[data-ready] .book {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stage[data-ready] .slide {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+.stage[data-ready] .slide[data-away]:not([data-turning]) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .one {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 3em;
+  }
+
+  .one:not(:has(.lead p)) {
+    grid-template-columns: 1fr;
+    font-size: 1.3em;
+  }
+
+  .rows li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3em;
+  }
+
+  .slide h3 {
+    font-size: min(calc((50cqi - 1.5em) / var(--widest)), 1.7em);
+  }
+
+  .contact li {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .contact :is(a, p) {
+    justify-self: start;
+    font-size: min(calc((100cqi - 7em) / var(--widest)), 2.5em);
+  }
+
+  .cover[data-photo] {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 38%;
+  }
+
+  .photo {
+    order: 2;
+    height: auto;
+  }
+
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+
+  .bar ul {
+    grid-column: auto;
+  }
+
+  .bar > span {
+    padding-left: 1.5rem;
+  }
+
+  .bar button {
+    min-height: 3.25rem;
+  }
+}

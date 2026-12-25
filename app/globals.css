@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Tailwind supplies the reset and sr-only. Every screen and design has its own CSS module. */
+body { background:#fff; color:#1d1d1b; font-family:var(--font-geist-sans),system-ui,sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
