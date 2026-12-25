@@ -31,7 +31,7 @@ npm run dev
 
 Then open http://localhost:3000.
 
-GitHub lets a server without a token make 60 requests an hour, and one new portfolio uses two or more. That is enough to try it out. Before you publish it, copy `.env.example` to `.env.local` and add a `GITHUB_TOKEN` with no permissions, which raises the limit to 5,000.
+GitHub lets a server without a token make 60 requests an hour, and one new portfolio uses two or more. That is enough to try it out. Before you publish it, copy `.env.example` to `.env.local` and add a `GITHUB_TOKEN` with no permissions, which raises the limit to 5,000. When the server reaches its limit, the visitor's own browser reads GitHub instead, and if that fails too they can continue with their resume alone.
 
 ## Put it online
 
